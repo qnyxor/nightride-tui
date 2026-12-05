@@ -12,6 +12,30 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.1.2] — 2026-12-05
+
+### Removed
+
+- **HLS transport.** The upstream stream host no longer serves HLS:
+  the master playlist, variant playlist and init segment return 404
+  for every station, and the server only exposes `.mp3` and `.ogg`
+  mounts. Selecting HLS therefore failed to play. MP3 (Icecast, ICY
+  metadata) is now the only transport.
+- **`t` keybind and transport selector.** There is nothing left to
+  toggle, so the key is unbound and `t` does nothing.
+- **SSE metadata channel.** It only existed for HLS; now-playing comes
+  from ICY metadata as before.
+- **`m3u8-rs` and `reqwest-eventsource` dependencies**, and the `aac`
+  and `isomp4` features of `symphonia`.
+
+### Changed
+
+- **State file.** `audio.input_format` is retired. An existing value is
+  ignored on load and dropped the next time the state file is saved;
+  new state files never contain it.
+- **Spectrum prefix.** The `MP3  ` tag is gone; its five cells stay
+  reserved as blank space so the spectrum does not move.
+
 ## [1.1.1] — 2026-05-07
 
 ### Added
@@ -246,7 +270,8 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - Bundled Iosevka Term Nerd Font and Nightride FM Monospace install commands.
 - Curl-pipe installer for macOS arm64 / x86_64 and Linux x86_64 / aarch64.
 
-[Unreleased]: https://github.com/qnyxor/nightride-tui/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/qnyxor/nightride-tui/compare/v1.1.2...HEAD
+[1.1.2]: https://github.com/qnyxor/nightride-tui/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/qnyxor/nightride-tui/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/qnyxor/nightride-tui/compare/v1.0.4...v1.1.0
 [1.0.4]: https://github.com/qnyxor/nightride-tui/compare/v1.0.3...v1.0.4

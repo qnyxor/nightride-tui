@@ -73,8 +73,6 @@ pub enum Action {
     NextStation,
     /// Previous station in the registry order.
     PrevStation,
-    /// Toggle transport format (MP3 ⇄ HLS).
-    TransportToggle,
 }
 
 /// Snapshot of UI state at the moment `run` returns. `lib::run` uses this
@@ -384,7 +382,7 @@ impl App {
     /// we are streaming but the metadata has not yet arrived AND the
     /// stream is too young to give up on. Capped at
     /// `TUNING_GRACE_SECS` post-Streaming so an ICY-less MP3 station
-    /// (or an unusually slow SSE first-emit) doesn't trap the UI in
+    /// (or an unusually slow ICY first-frame) doesn't trap the UI in
     /// "tuning" forever — after the grace window the bars render and
     /// the now-playing line collapses to `[ STATION ]`.
     pub(crate) fn is_tuning(&self) -> bool {
@@ -547,7 +545,7 @@ impl App {
         let neutral = self.theme.text_neutral_style();
         if let Some(status) = self.connection_status_text() {
             // No braille spinner inside the brackets: the spinner now
-            // lives on the spectrum row next to `MP3 ` / `HLS `. The
+            // lives on the spectrum row, in the blank prefix. The
             // `tuning .` text already animates via dots ping-pong.
             return vec![
                 ("[ ".to_string(), accent),

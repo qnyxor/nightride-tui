@@ -52,8 +52,7 @@ use super::{AudioEvent, ConnectionState};
 /// `play()` so the start does not stutter on slow networks.
 pub(crate) const PREROLL_SAMPLES: usize = 4096;
 
-/// Format-probe extension hint. MP3-only for v1.x; HLS sub-tree (deferred)
-/// will route via a different probe path.
+/// Format-probe extension hint. The player decodes MP3 only.
 const PROBE_EXTENSION_HINT: &str = "mp3";
 
 /// Emit an `AudioEvent` without ever blocking the decode thread.

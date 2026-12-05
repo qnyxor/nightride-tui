@@ -263,7 +263,7 @@ pub struct GlyphSet {
     /// (Connecting / Reconnecting) — no sound yet.
     pub tuning_placeholder: &'static str,
     /// Loading-metadata placeholder shown when audio is streaming but
-    /// the SSE supervisor has not delivered the first now-playing
+    /// the ICY parser has not delivered the first now-playing
     /// payload yet. Distinct from `tuning_placeholder` so the user
     /// reads "audio is up, metadata is in flight" instead of "still
     /// connecting".

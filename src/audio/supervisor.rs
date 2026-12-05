@@ -36,12 +36,10 @@ use tokio::sync::mpsc;
 use tokio_util::sync::CancellationToken;
 use tracing::{debug, info};
 
-use crate::config::TransportFormat;
 use crate::error::NightrideError;
 use crate::station::Station;
 
 use super::decode::decode_loop;
-use super::hls::hls_decode_loop;
 use super::source::{
     DEFAULT_CHANNELS, DEFAULT_SAMPLE_RATE, DecodedSource, INITIAL_VOLUME_PCT, VisualizerSource,
     vol_to_gain,
@@ -67,10 +65,8 @@ pub(crate) const FADE_STEPS: u16 = 20;
 
 /// Bounded sample queue capacity between the decode thread and the
 /// rodio audio thread. Sized to ~2 s @ 44.1 kHz stereo (interleaved i16,
-/// so 176 400 samples). MP3 streams continuous so a small queue suffices,
-/// but HLS pauses while fetching the next playlist + first segment of
-/// the next batch — combined ~500–700 ms in the worst case. 2 s of
-/// headroom hides those refreshes with margin to spare. ~352 KB RAM.
+/// so 176 400 samples). MP3 streams continuously, so 2 s of headroom
+/// absorbs network jitter with margin to spare. ~352 KB RAM.
 /// On station switch the supervisor drains via `sink.clear()` and the
 /// `MUTE_DRAIN_GUARD` envelope still bounds the bleed window.
 pub(crate) const SAMPLE_QUEUE_CAP: usize = 176_400;
@@ -190,7 +186,6 @@ pub async fn supervisor(
                             &speaker_rate,
                             ready_flag.clone(),
                             stream_token.clone(),
-                            TransportFormat::default(),
                         ).await {
                             Ok(()) => {
                                 current_stream_token = Some(stream_token);
@@ -212,7 +207,7 @@ pub async fn supervisor(
                             }
                         }
                     }
-                    AudioCommand::SetStation(st, input_format) => {
+                    AudioCommand::SetStation(st) => {
                         // Mute FIRST. `sink.clear()` is blocking and
                         // cpal's hardware ring keeps draining whatever
                         // was pre-fetched at the old volume — setting
@@ -237,7 +232,6 @@ pub async fn supervisor(
                             &speaker_rate,
                             ready_flag.clone(),
                             stream_token.clone(),
-                            input_format,
                         ).await {
                             Ok(()) => {
                                 current_stream_token = Some(stream_token);
@@ -327,7 +321,6 @@ async fn attach_stream(
     speaker_rate: &OnceLock<u32>,
     ready_flag: Arc<AtomicBool>,
     stream_token: CancellationToken,
-    input_format: TransportFormat,
 ) -> Result<(), NightrideError> {
     let _ = evt_tx
         .send(AudioEvent::ConnectionState(ConnectionState::Connecting {
@@ -359,9 +352,6 @@ async fn attach_stream(
         };
     sink.append(final_source);
 
-    // Use the input format from config (MP3 or HLS).
-    let use_hls = input_format == TransportFormat::Hls;
-
     // Spawn the decode thread. It owns the HTTP body, the symphonia
     // decoder, and the sample_tx end of the queue.
     let stop_flag = Arc::new(AtomicBool::new(false));
@@ -371,53 +361,18 @@ async fn attach_stream(
     let speaker_rate_thread = speaker_rate.clone();
 
     std::thread::spawn(move || {
-        if use_hls {
-            info!(station = station_slug, "attach_stream: using HLS path");
-            let hls_url = station.stream_hls.to_string();
-            hls_decode_loop(
-                hls_url,
-                sample_tx,
-                stop_flag_thread,
-                evt_tx_thread,
-                station_slug,
-                speaker_rate_thread,
-                ready_flag,
-            );
-        } else {
-            info!(station = station_slug, "attach_stream: using MP3 path");
-            let mp3_url = station.stream_mp3.to_string();
-            decode_loop(
-                mp3_url,
-                sample_tx,
-                stop_flag_thread,
-                evt_tx_thread,
-                station_slug,
-                speaker_rate_thread,
-                ready_flag,
-            );
-        }
-    });
-
-    // If HLS mode is active, spawn the SSE metadata supervisor.
-    // The task runs in a tokio::spawn and is cancelled when the stream
-    // detaches (via stream_token cancellation).
-    if use_hls {
-        debug!(
-            station = station.slug,
-            "attach_stream: spawning SSE metadata supervisor"
+        info!(station = station_slug, "attach_stream: using MP3 path");
+        let mp3_url = station.stream_mp3.to_string();
+        decode_loop(
+            mp3_url,
+            sample_tx,
+            stop_flag_thread,
+            evt_tx_thread,
+            station_slug,
+            speaker_rate_thread,
+            ready_flag,
         );
-        let evt_tx_sse = evt_tx.clone();
-        let sse_token = stream_token.child_token();
-        tokio::spawn(async move {
-            crate::metadata::sse::spawn_sse_supervisor(
-                evt_tx_sse,
-                station_slug,
-                crate::audio::hls::HLS_AUDIO_LAG,
-                sse_token,
-            )
-            .await;
-        });
-    }
+    });
 
     // Bridge the cancellation token to the AtomicBool so a child cancel
     // unwinds the decode thread.

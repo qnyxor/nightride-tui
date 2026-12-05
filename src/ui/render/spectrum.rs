@@ -46,12 +46,15 @@ const SPECTRUM_BOTTOM_ROW_FACTOR: f32 = 0.3;
 /// `INTENSITY_CAP × (BOTTOM_ROW_FACTOR + GRADIENT_RANGE)` alpha.
 const SPECTRUM_GRADIENT_RANGE: f32 = 0.7;
 
-/// Width of the format-prefix label in cells: "MP3  " or "HLS  " = 5 cols
-/// (3-char tag + 2-cell trailing gutter so the spectrum body never
-/// crowds the prefix glyph).
+/// Width of the blank prefix in cells (5 cols). It used to hold the
+/// transport tag; it is kept as reserved space so the spectrum body
+/// stays put and the tuning spinner still has a home.
 pub(super) const PREFIX_WIDTH: u16 = 5;
 
-/// Render the Braille spectrum with a format-prefix label.
+/// Blank content of the prefix; its length must equal [`PREFIX_WIDTH`].
+const PREFIX_BLANK: &str = "     ";
+
+/// Render the Braille spectrum behind a blank prefix.
 #[allow(
     clippy::too_many_lines,
     reason = "canvas paint closure captures usable_top, row_colors, and the \
@@ -63,17 +66,13 @@ pub(super) fn render(frame: &mut ratatui::Frame, area: Rect, app: &App) {
         return;
     }
 
-    // Render the format prefix label in the left 4 columns:
-    // <FMT> in the active station's accent + 1-cell trailing space.
+    // Render the blank prefix in the left `PREFIX_WIDTH` columns.
     // While `is_tuning()` we suffix the prefix with the braille spinner
-    // glyph so the loading indicator lives here, anchored to the
-    // transport label, instead of wedged inside the now-playing
-    // brackets above (which now only carry the `tuning .` text).
+    // glyph so the loading indicator lives here, instead of wedged
+    // inside the now-playing brackets above (which now only carry the
+    // `tuning .` text).
     if area.height > 0 && area.width > 0 {
-        let label = match app.config.input_format {
-            crate::config::TransportFormat::Mp3 => "MP3  ",
-            crate::config::TransportFormat::Hls => "HLS  ",
-        };
+        let label = PREFIX_BLANK;
         let accent_color = app.theme.accent_for(app.displayed_station);
         let label_style = ratatui::style::Style::default().fg(accent_color);
         let mut prefix_spans: Vec<Span<'static>> = vec![Span::styled(label, label_style)];
@@ -83,7 +82,7 @@ pub(super) fn render(frame: &mut ratatui::Frame, area: Rect, app: &App) {
         let prefix_line = Line::from(prefix_spans);
         let prefix_para = Paragraph::new(prefix_line);
         let prefix_width = if app.is_tuning() {
-            // "MP3  " (5) + spinner glyph (1) = 6.
+            // Blank prefix (5) + spinner glyph (1) = 6.
             6u16.min(area.width)
         } else {
             PREFIX_WIDTH.min(area.width)
@@ -107,7 +106,7 @@ pub(super) fn render(frame: &mut ratatui::Frame, area: Rect, app: &App) {
         return;
     }
     let alpha = app.panel_visibility;
-    // Adjust for the prefix: canvas starts at column 5 (after "MP3 " or "HLS ")
+    // Adjust for the prefix: canvas starts at column 5 (after the blank prefix)
     let canvas_width = area.width.saturating_sub(PREFIX_WIDTH);
     let cols = usize::from(canvas_width).max(1);
     let zero_fallback;
@@ -292,25 +291,11 @@ fn catmull_rom_at(samples: &[f32], frac: f64) -> f32 {
 
 #[cfg(test)]
 mod tests {
-    use crate::config::TransportFormat;
-
     #[test]
-    fn spectrum_prefix_label_for_mp3() {
-        let label = match TransportFormat::Mp3 {
-            TransportFormat::Mp3 => "MP3  ",
-            TransportFormat::Hls => "HLS  ",
-        };
-        assert_eq!(label, "MP3  ");
-        assert_eq!(label.len(), super::PREFIX_WIDTH as usize);
-    }
-
-    #[test]
-    fn spectrum_prefix_label_for_hls() {
-        let label = match TransportFormat::Hls {
-            TransportFormat::Mp3 => "MP3  ",
-            TransportFormat::Hls => "HLS  ",
-        };
-        assert_eq!(label, "HLS  ");
-        assert_eq!(label.len(), super::PREFIX_WIDTH as usize);
+    fn spectrum_prefix_is_blank_and_keeps_its_width() {
+        // The prefix carries no text any more, but it must keep its
+        // width so the spectrum body does not shift.
+        assert_eq!(super::PREFIX_BLANK.len(), super::PREFIX_WIDTH as usize);
+        assert!(super::PREFIX_BLANK.chars().all(|c| c == ' '));
     }
 }

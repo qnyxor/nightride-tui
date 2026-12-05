@@ -9,10 +9,10 @@ bundled crate is attributed to its license through the index.
 
 | License | Crates |
 |---------|--------|
-| [Apache License 2.0](#Apache-2.0) | 158 |
-| [MIT License](#MIT) | 51 |
+| [Apache License 2.0](#Apache-2.0) | 154 |
+| [MIT License](#MIT) | 50 |
 | [Unicode License v3](#Unicode-3.0) | 19 |
-| [Mozilla Public License 2.0](#MPL-2.0) | 8 |
+| [Mozilla Public License 2.0](#MPL-2.0) | 5 |
 | [ISC License](#ISC) | 4 |
 | [BSD 3-Clause &quot;New&quot; or &quot;Revised&quot; License](#BSD-3-Clause) | 3 |
 | [Community Data License Agreement Permissive 2.0](#CDLA-Permissive-2.0) | 1 |
@@ -1100,7 +1100,7 @@ Used by:
 
 Used by:
 
-- [nightride-tui 1.1.1](https://github.com/qnyxor/nightride-tui)
+- [nightride-tui 1.1.2](https://github.com/qnyxor/nightride-tui)
 
 ```text
                                  Apache License
@@ -3694,7 +3694,6 @@ Used by:
 - [find-msvc-tools 0.1.9](https://github.com/rust-lang/cc-rs)
 - [fnv 1.0.7](https://github.com/servo/rust-fnv)
 - [form_urlencoded 1.2.2](https://github.com/servo/rust-url)
-- [futures-timer 3.0.3](https://github.com/async-rs/futures-timer)
 - [glob 0.3.3](https://github.com/rust-lang/glob)
 - [hashbrown 0.15.5](https://github.com/rust-lang/hashbrown)
 - [hashbrown 0.17.0](https://github.com/rust-lang/hashbrown)
@@ -3710,7 +3709,6 @@ Used by:
 - [linux-raw-sys 0.4.15](https://github.com/sunfishcode/linux-raw-sys)
 - [lock_api 0.4.14](https://github.com/Amanieu/parking_lot)
 - [log 0.4.29](https://github.com/rust-lang/log)
-- [mime 0.3.17](https://github.com/hyperium/mime)
 - [num-traits 0.2.19](https://github.com/rust-num/num-traits)
 - [once_cell 1.21.4](https://github.com/matklad/once_cell)
 - [parking_lot 0.12.5](https://github.com/Amanieu/parking_lot)
@@ -5103,7 +5101,6 @@ Used by:
 - [dasp_sample 0.11.0](https://github.com/rustaudio/sample.git)
 - [directories 6.0.0](https://github.com/soc/directories-rs)
 - [dirs-sys 0.5.0](https://github.com/dirs-dev/dirs-sys-rs)
-- [eventsource-stream 0.2.3](https://github.com/jpopesculian/eventsource-stream)
 - [ident_case 1.0.1](https://github.com/TedDriggs/ident_case)
 - [indoc 2.0.7](https://github.com/dtolnay/indoc)
 - [itoa 1.0.18](https://github.com/dtolnay/itoa)
@@ -5115,7 +5112,6 @@ Used by:
 - [portable-atomic 1.13.1](https://github.com/taiki-e/portable-atomic)
 - [proc-macro2 1.0.106](https://github.com/dtolnay/proc-macro2)
 - [quote 1.0.45](https://github.com/dtolnay/quote)
-- [reqwest-eventsource 0.6.0](https://github.com/jpopesculian/reqwest-eventsource)
 - [rustc-hash 2.1.2](https://github.com/rust-lang/rustc-hash)
 - [rustversion 1.0.22](https://github.com/dtolnay/rustversion)
 - [ryu 1.0.23](https://github.com/dtolnay/ryu)
@@ -6680,39 +6676,6 @@ SOFTWARE.
 
 Used by:
 
-- [m3u8-rs 6.0.0](https://github.com/rutgersc/m3u8-rs)
-
-```text
-MIT License
-
-Copyright (c) 2016 Rutger Schoorstra
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the &quot;Software&quot;), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-
-```
-
-<a id="MIT"></a>
-
-### MIT License
-
-Used by:
-
 - [crossterm 0.28.1](https://github.com/crossterm-rs/crossterm)
 
 ```text
@@ -6989,11 +6952,8 @@ Used by:
 
 - [option-ext 0.2.0](https://github.com/soc/option-ext.git)
 - [symphonia-bundle-mp3 0.5.5](https://github.com/pdeljanov/Symphonia)
-- [symphonia-codec-aac 0.5.5](https://github.com/pdeljanov/Symphonia)
 - [symphonia-core 0.5.5](https://github.com/pdeljanov/Symphonia)
-- [symphonia-format-isomp4 0.5.5](https://github.com/pdeljanov/Symphonia)
 - [symphonia-metadata 0.5.5](https://github.com/pdeljanov/Symphonia)
-- [symphonia-utils-xiph 0.5.5](https://github.com/pdeljanov/Symphonia)
 - [symphonia 0.5.5](https://github.com/pdeljanov/Symphonia)
 
 ```text

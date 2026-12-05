@@ -46,14 +46,9 @@ pub enum PaletteToken {
     Warm2,
 }
 
-/// Static station entry. Each Nightride FM channel exposes two protocols:
-///
-/// * MP3 direct — `https://stream.nightride.fm/{slug}.mp3` (Icecast, 320 kbps).
-/// * HLS — `https://stream.nightride.fm:8443/{slug}/{slug}.m3u8` (AAC adaptive,
-///   deferred to a future release).
-///
-/// v2 MVP plays MP3 only; the `stream_hls` field is kept so a future toggle
-/// can land without schema migration.
+/// Static station entry. Each Nightride FM channel is played from its
+/// MP3 direct stream: `https://stream.nightride.fm/{slug}.mp3`
+/// (Icecast, 320 kbps).
 #[derive(Debug, Clone, Copy)]
 pub struct Station {
     /// Stable slug used for lookups, log lines, and URL pattern.
@@ -62,10 +57,8 @@ pub struct Station {
     pub display_name: &'static str,
     /// Genre tag rendered under the station name.
     pub genre: &'static str,
-    /// Icecast MP3 endpoint opened by the audio pipeline (v2 MVP default).
+    /// Icecast MP3 endpoint opened by the audio pipeline.
     pub stream_mp3: &'static str,
-    /// HLS master manifest endpoint, port 8443 (deferred to a future release).
-    pub stream_hls: &'static str,
     /// Theme token resolved to an accent colour by `theme::accent_for`.
     pub accent: PaletteToken,
 }
@@ -81,7 +74,6 @@ pub const DEFAULT_STATIONS: &[Station] = &[
         display_name: "NIGHTRIDE FM",
         genre: "Synthwave Retrowave",
         stream_mp3: "https://stream.nightride.fm/nightride.mp3",
-        stream_hls: "https://stream.nightride.fm:8443/nightride/nightride.m3u8",
         accent: PaletteToken::BrandMagenta,
     },
     Station {
@@ -89,7 +81,6 @@ pub const DEFAULT_STATIONS: &[Station] = &[
         display_name: "CHILLSYNTH FM",
         genre: "Chillsynth Dreamwave",
         stream_mp3: "https://stream.nightride.fm/chillsynth.mp3",
-        stream_hls: "https://stream.nightride.fm:8443/chillsynth/chillsynth.m3u8",
         accent: PaletteToken::BrandCyan,
     },
     Station {
@@ -97,7 +88,6 @@ pub const DEFAULT_STATIONS: &[Station] = &[
         display_name: "DATAWAVE FM",
         genre: "Datawave Vaporwave",
         stream_mp3: "https://stream.nightride.fm/datawave.mp3",
-        stream_hls: "https://stream.nightride.fm:8443/datawave/datawave.m3u8",
         accent: PaletteToken::BrandBlue,
     },
     Station {
@@ -105,7 +95,6 @@ pub const DEFAULT_STATIONS: &[Station] = &[
         display_name: "SPACESYNTH FM",
         genre: "Spacesynth Cosmic",
         stream_mp3: "https://stream.nightride.fm/spacesynth.mp3",
-        stream_hls: "https://stream.nightride.fm:8443/spacesynth/spacesynth.m3u8",
         accent: PaletteToken::BrandLightBlue,
     },
     Station {
@@ -113,7 +102,6 @@ pub const DEFAULT_STATIONS: &[Station] = &[
         display_name: "DARKSYNTH",
         genre: "Darksynth Cyberpunk",
         stream_mp3: "https://stream.nightride.fm/darksynth.mp3",
-        stream_hls: "https://stream.nightride.fm:8443/darksynth/darksynth.m3u8",
         accent: PaletteToken::BrandRed,
     },
     Station {
@@ -121,7 +109,6 @@ pub const DEFAULT_STATIONS: &[Station] = &[
         display_name: "HORRORSYNTH",
         genre: "Horrorsynth Industrial",
         stream_mp3: "https://stream.nightride.fm/horrorsynth.mp3",
-        stream_hls: "https://stream.nightride.fm:8443/horrorsynth/horrorsynth.m3u8",
         accent: PaletteToken::BrandDarkGray,
     },
     Station {
@@ -129,7 +116,6 @@ pub const DEFAULT_STATIONS: &[Station] = &[
         display_name: "EBSM",
         genre: "Electronic Body Dark Techno",
         stream_mp3: "https://stream.nightride.fm/ebsm.mp3",
-        stream_hls: "https://stream.nightride.fm:8443/ebsm/ebsm.m3u8",
         accent: PaletteToken::BrandYellow,
     },
     Station {
@@ -137,7 +123,6 @@ pub const DEFAULT_STATIONS: &[Station] = &[
         display_name: "REKT",
         genre: "Aggressive Synthwave",
         stream_mp3: "https://stream.nightride.fm/rekt.mp3",
-        stream_hls: "https://stream.nightride.fm:8443/rekt/rekt.m3u8",
         accent: PaletteToken::Warm1,
     },
     Station {
@@ -145,7 +130,6 @@ pub const DEFAULT_STATIONS: &[Station] = &[
         display_name: "REKTORY",
         genre: "Hardstyle Synth",
         stream_mp3: "https://stream.nightride.fm/rektory.mp3",
-        stream_hls: "https://stream.nightride.fm:8443/rektory/rektory.m3u8",
         accent: PaletteToken::Warm2,
     },
 ];
@@ -207,7 +191,6 @@ pub fn validate_stream_url(raw: &str) -> Result<Url, NightrideError> {
 pub fn validate_registry() -> Result<(), NightrideError> {
     for station in DEFAULT_STATIONS {
         validate_stream_url(station.stream_mp3)?;
-        validate_stream_url(station.stream_hls)?;
     }
     Ok(())
 }

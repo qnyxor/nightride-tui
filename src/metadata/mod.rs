@@ -4,12 +4,10 @@
 // SPDX-FileComment: Part of nightride-tui at <https://github.com/qnyxor/nightride-tui>
 // ---
 
-//! Metadata module: ICY (Icecast / Shoutcast) and SSE (HLS) parsers.
+//! Metadata module: ICY (Icecast / Shoutcast) parser.
 //!
-//! Two transport paths:
-//! - **ICY (MP3 mode)**: frame-based metadata from Icecast ICY-metaint headers.
-//!   Frame-based parser + in-memory history ring buffer.
-//! - **SSE (HLS mode)**: push-based JSON from `https://nightride.fm/meta`.
+//! Frame-based metadata from Icecast ICY-metaint headers, with an
+//! in-memory history ring buffer.
 //!
 //! ## ICY Parser
 //!
@@ -22,8 +20,6 @@
 //! a long-running stream does not flood the panel with the same entry.
 //! IO machinery (interleaving the metadata frames into the audio stream)
 //! lives in `audio.rs`. This module operates on byte slices only.
-
-pub mod sse;
 
 use std::collections::VecDeque;
 use std::time::SystemTime;

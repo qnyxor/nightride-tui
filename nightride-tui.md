@@ -111,10 +111,10 @@ Each entry models a streamable endpoint:
 |----------------------|---------|-------------------------------|---------------------------------------------------------------------------|
 | `slug`               | string  | `[a-z0-9-]+`                  | Stable identifier referenced by `default_station` and theme tables.        |
 | `name`               | string  | non-empty                     | Human-readable label shown in the picker.                                  |
-| `url`                | string  | https URL                     | Stream endpoint (Icecast or HLS playlist).                                 |
-| `metadata_endpoint`  | string  | https URL or empty            | Optional SSE / JSON endpoint when ICY-metaint is unavailable.              |
+| `url`                | string  | https URL                     | Stream endpoint (Icecast MP3 mount).                                       |
+| `metadata_endpoint`  | string  | https URL or empty            | Optional JSON endpoint when ICY-metaint is unavailable.                    |
 | `accent_hex`         | string  | `#RRGGBB`                     | Primary accent for the per-station theme.                                  |
-| `codec`              | string  | `aac`, `mp3`, `ogg`, `flac`   | Decoder selector for symphonia.                                            |
+| `codec`              | string  | `mp3`                         | Decoder selector for symphonia.                                            |
 | `bitrate_kbps`       | integer | 32..=512                      | Informational; affects buffer sizing heuristics.                           |
 | `enabled`            | boolean | `true` / `false`              | Hides the station from the picker without deleting the entry.              |
 

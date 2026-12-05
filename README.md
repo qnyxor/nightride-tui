@@ -3,7 +3,7 @@
 # nightride-tui
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-v1.1.1-informational.svg)](https://github.com/qnyxor/nightride-tui/releases/latest)
+[![Version](https://img.shields.io/badge/version-v1.1.2-informational.svg)](https://github.com/qnyxor/nightride-tui/releases/latest)
 [![Rust](https://img.shields.io/badge/Rust-1.88+-DEA584.svg?logo=rust&logoColor=white)](rust-toolchain.toml)
 [![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey.svg)](#-platforms)
 [![CI](https://github.com/qnyxor/nightride-tui/actions/workflows/ci.yml/badge.svg)](https://github.com/qnyxor/nightride-tui/actions/workflows/ci.yml)
@@ -96,10 +96,7 @@ nightride-tui -h <subcommand>    # contextual help
 | `→` / `←` | cycle station |
 | `+` / `-` | volume |
 | `m` | mute / unmute |
-| `t` | toggle transport (MP3 ⇄ HLS) |
 | `Ctrl+C` | disconnect |
-
-**Transport default**: HLS (CMAF/AAC). Press `t` for MP3. Choice persists in the state file (`audio.input_format`).
 
 ### / OPTIONAL FONTS
 

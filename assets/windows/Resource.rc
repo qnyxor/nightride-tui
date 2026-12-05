@@ -22,8 +22,8 @@
 IDI_ICON1 ICON "nightride-tui.ico"
 
 VS_VERSION_INFO VERSIONINFO
-FILEVERSION    1,1,1,0
-PRODUCTVERSION 1,1,1,0
+FILEVERSION    1,1,2,0
+PRODUCTVERSION 1,1,2,0
 FILEFLAGSMASK  VS_FFI_FILEFLAGSMASK
 FILEFLAGS      0x0L
 FILEOS         VOS_NT_WINDOWS32
@@ -36,12 +36,12 @@ BEGIN
         BEGIN
             VALUE "CompanyName",      "QNYXOR"
             VALUE "FileDescription",  "Terminal client for the nightride.fm synthwave streams"
-            VALUE "FileVersion",      "1.1.1.0"
+            VALUE "FileVersion",      "1.1.2.0"
             VALUE "InternalName",     "nightride-tui"
             VALUE "LegalCopyright",   "(c) 2026 QNYXOR <https://qnyxor.nexus>. Apache-2.0."
             VALUE "OriginalFilename", "nightride-tui.exe"
             VALUE "ProductName",      "NightRideTUI"
-            VALUE "ProductVersion",   "1.1.1.0"
+            VALUE "ProductVersion",   "1.1.2.0"
             VALUE "Comments",         "https://qnyxor.nexus | https://github.com/qnyxor/nightride-tui"
         END
     END
