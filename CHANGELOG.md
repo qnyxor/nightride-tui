@@ -22,7 +22,8 @@ this project adheres to [Semantic Versioning](https://semver.org/).
   mounts. Selecting HLS therefore failed to play. MP3 (Icecast, ICY
   metadata) is now the only transport.
 - **`t` keybind and transport selector.** There is nothing left to
-  toggle, so the key is unbound and `t` does nothing.
+  toggle, so the key is unbound and `t` does nothing. The `t type`
+  hint is gone from the controls line.
 - **SSE metadata channel.** It only existed for HLS; now-playing comes
   from ICY metadata as before.
 - **`m3u8-rs` and `reqwest-eventsource` dependencies**, and the `aac`
